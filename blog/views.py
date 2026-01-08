@@ -28,3 +28,10 @@ def get_sinlgleNewsPage(request, blog_id):
     except Blog.DoesNotExist as err:
         return HttpResponse(f"Blog with id {id} does not exist")
     return render(request, 'blog/blog_search.html', {'blog' : blog, 'title' : "Blog Detail"})
+
+# views for filter the news
+def handle_filter(request):
+    query = request.GET.get('news')
+    print(query)
+    blog = Blog.objects.all().order_by('id').filter(title__icontains=query)
+    return render(request, 'blog/blog_filter.html', {'blog' : blog})
